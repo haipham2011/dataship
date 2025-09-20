@@ -1,0 +1,48 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-ast
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-executables-have-shebangs
+      - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: double-quote-string-fixer
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: trailing-whitespace
+  - local: local
+    hooks:
+      - id: format
+        name: Format code
+        entry: uv run make format
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: lint
+        name: Lint code
+        entry: uv run make lint
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: check
+        name: Type check
+        entry: uv run make typecheck
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: test
+        name: Run tests
+        entry: uv run make test
+        language: system
+        types: [python]
+        pass_filenames: false
+        stages: [commit]
