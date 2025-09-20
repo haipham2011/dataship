@@ -13,6 +13,8 @@ test:
 test-cov:
 	uv run pytest --cov=dataship
 
+check-all: lint test test-cov
+
 help:
 	@echo "Available commands:"
 	@echo "  format     - Format code using ruff"

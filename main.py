@@ -1,5 +1,6 @@
 def main():
-    print("Hello from dataship!")          
+    """Main program"""
+    print("Hello from dataship!")
 
 
 if __name__ == "__main__":

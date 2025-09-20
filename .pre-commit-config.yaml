@@ -12,11 +12,10 @@ repos:
       - id: check-toml
       - id: check-yaml
       - id: debug-statements
-      - id: double-quote-string-fixer
       - id: end-of-file-fixer
       - id: mixed-line-ending
       - id: trailing-whitespace
-  - local: local
+  - repo: local
     hooks:
       - id: format
         name: Format code
@@ -45,4 +44,4 @@ repos:
         language: system
         types: [python]
         pass_filenames: false
-        stages: [commit]
+        stages: [pre-commit]
